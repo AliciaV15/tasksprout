@@ -53,7 +53,7 @@ function renderGarden(view) {
   const beds = shown.map((task) => {
     const status = statusOf(task);
     return `
-      <button type="button" class="bed is-${status}" data-id="${task.id}">
+      <button type="button" class="bed is-${status}" data-id="${task.id}" data-title="${escapeHTML(task.title)}">
         ${plant(task.category, status)}
         <span class="bed-title">${escapeHTML(task.title)}</span>
         <span class="badge">${STATUS_LABELS[status]}</span>

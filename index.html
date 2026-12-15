@@ -22,6 +22,15 @@
           <h1 id="greeting">Good morning!</h1>
           <p>Grow your garden</p>
         </div>
+        <button
+          id="sound"
+          class="sound"
+          type="button"
+          aria-label="Toggle sound"
+          aria-pressed="true"
+        >
+          🔊
+        </button>
         <button id="avatar" class="avatar" type="button" aria-label="Change your name">☺</button>
       </header>
 
@@ -43,7 +52,40 @@
             <option>Health</option>
             <option>Finance</option>
           </select>
-          <div id="garden"><p>Your plants will appear here.</p></div>
+          <div class="scene">
+            <svg class="hills" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 150Q110 70 250 120T520 100T800 130V300H0z" fill="#e3efe9" />
+              <path d="M0 200Q150 130 330 175T800 160V300H0z" fill="#d6e8de" />
+            </svg>
+            <div class="ground"></div>
+            <svg class="ghost left" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M30 80V28" stroke="#c4dccf" stroke-width="3" />
+              <path
+                d="M30 56C10 58 4 44 4 32c16 0 26 8 26 24zM30 44C30 26 42 18 56 18c0 16-10 26-26 26z"
+                fill="#c4dccf"
+              />
+            </svg>
+            <svg class="ghost right" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M30 80V28" stroke="#c4dccf" stroke-width="3" />
+              <path
+                d="M30 56C10 58 4 44 4 32c16 0 26 8 26 24zM30 44C30 26 42 18 56 18c0 16-10 26-26 26z"
+                fill="#c4dccf"
+              />
+            </svg>
+            <svg class="tuft one" viewBox="0 0 28 22" aria-hidden="true">
+              <path
+                d="M2 22Q4 10 0 2Q12 8 12 22zM11 22Q16 8 13 0Q25 6 22 22zM20 22Q26 12 28 6Q28 16 28 22z"
+                fill="#a9cdb8"
+              />
+            </svg>
+            <svg class="tuft two" viewBox="0 0 28 22" aria-hidden="true">
+              <path
+                d="M2 22Q4 10 0 2Q12 8 12 22zM11 22Q16 8 13 0Q25 6 22 22zM20 22Q26 12 28 6Q28 16 28 22z"
+                fill="#a9cdb8"
+              />
+            </svg>
+            <div id="garden"></div>
+          </div>
         </section>
 
         <!-- Task list with filters and search -->

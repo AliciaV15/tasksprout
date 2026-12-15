@@ -1,10 +1,22 @@
 // App entry point and user events
 import '@fontsource-variable/figtree';
 import './style.css';
-import { tasks, CATEGORIES, day, addTask, updateTask, toggleTask, deleteTask, restoreTask, userName, setUserName } from './state.js';
+import {
+  tasks,
+  CATEGORIES,
+  day,
+  addTask,
+  updateTask,
+  toggleTask,
+  deleteTask,
+  restoreTask,
+  userName,
+  setUserName,
+} from './state.js';
 import { CATEGORY_COLORS } from './utils.js';
 import { render, view } from './ui.js';
 import { harvest } from './dashboard.js';
+import { toggleSound, playChime, playPlant } from './sound.js';
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $('#taskDialog');
@@ -20,7 +32,6 @@ const nameDialog = $('#nameDialog');
 const nameForm = $('#nameForm');
 
 category.innerHTML = CATEGORIES.map((name) => `<option>${name}</option>`).join('');
-
 
 // Keeps the category dot and the date placeholder up to date
 function syncFields() {
@@ -50,8 +61,12 @@ form.addEventListener('submit', () => {
     due: due.value,
     notes: notes.value.trim(),
   };
-  if (editingId) updateTask(editingId, data);
-  else addTask(data);
+  if (editingId) {
+    updateTask(editingId, data);
+  } else {
+    addTask(data);
+    playPlant();
+  }
   render();
 });
 
@@ -84,7 +99,10 @@ $('#list').addEventListener('click', async (event) => {
 
   if (action === 'toggle') {
     button.disabled = true;
-    if (!task.completedAt) await harvest(id);
+    if (!task.completedAt) {
+      playChime();
+      await harvest(id);
+    }
     view.completedId = task.completedAt ? null : id;
     toggleTask(id);
   }
@@ -135,6 +153,12 @@ $('#avatar').addEventListener('click', () => {
 $('#cancelName').addEventListener('click', () => nameDialog.close());
 nameForm.addEventListener('submit', () => {
   setUserName(nameForm.elements.userName.value.trim());
+  render();
+});
+
+$('#sound').addEventListener('click', () => {
+  toggleSound();
+  playChime(); // only plays when the sound was just turned on
   render();
 });
 

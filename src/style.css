@@ -218,10 +218,6 @@ label { display: grid; gap: 6px; margin-top: 16px; font-weight: 600; }
 .wilted .leaves { transform: rotate(12deg); transform-origin: 40px 70px; filter: sepia(0.9) saturate(1.3); }
 .flying-leaf { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; font-size: 1.4rem; }
 
-/* Plant images */
-.plant { object-fit: contain; }
-.plant.wilted { filter: sepia(0.8) saturate(1.2); transform: rotate(8deg); transform-origin: bottom; }
-
 /* Name dialog */
 #nameForm { display: grid; gap: 16px; }
 #nameForm input { width: 100%; min-height: 46px; padding: 10px 16px; border: 1px solid #dbe3e6; border-radius: 12px; background: #fff; }
@@ -258,3 +254,67 @@ label { display: grid; gap: 6px; margin-top: 16px; font-weight: 600; }
 #list .task.is-completed { margin-inline: -12px; padding-inline: 12px; border-radius: 14px; background: #eef7f2; }
 .is-completed .task-icon { opacity: 0.6; filter: grayscale(0.6); }
 .is-completed .task-info { opacity: 0.75; }
+
+/* Sound button */
+.sound { margin-left: auto; width: 46px; height: 46px; padding: 0; background: #fff; box-shadow: var(--shadow); }
+.sound + .avatar { margin-left: 0; }
+
+/* Highlight the task that was just completed */
+.just-completed { animation: flash 1.2s ease; }
+@keyframes flash {
+  0%, 30% { background: #bfe8d3; box-shadow: 0 0 0 4px #bfe8d3; }
+}
+
+/* Garden scene */
+.scene { position: relative; margin-top: 24px; overflow: hidden; border-radius: 18px; background: linear-gradient(#fbfdfc, #eef6f2); }
+.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ground { position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(#cfe5d8, #bcd9c7); border-top: 2px solid #e6f3ec; }
+.ghost, .tuft { position: absolute; bottom: 120px; pointer-events: none; }
+.ghost { width: 56px; opacity: 0.7; }
+.ghost.left { left: 4%; }
+.ghost.right { right: 3%; width: 44px; transform: scaleX(-1); }
+.tuft { width: 28px; }
+.tuft.one { left: 32%; }
+.tuft.two { right: 24%; }
+.scene #garden { position: relative; z-index: 1; min-height: 290px; margin-top: 0; padding: 44px 12px 18px; background: none; border-radius: 0; }
+
+/* Plant labels */
+.bed { position: relative; width: 140px; }
+.bed-title {
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.3;
+  height: 2.6em;
+}
+.bed::after {
+  content: attr(data-title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+
+  z-index: 5;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.bed:hover::after, .bed:focus-visible::after { opacity: 1; }
+
+/* Mute button */
+
+.sound svg { display: block; width: 24px; height: 24px; margin: auto; }
+.sound.muted { color: var(--muted); background: #eef1f2; }
