@@ -64,3 +64,12 @@ commit(
         createTask({ title: 'Plan monthly budget', category: 'Finance', due: day(7) }),
       ]
 );
+
+// User name, shown in the greeting
+const NAME_KEY = 'tasksprout.name';
+export let userName = loadFromLocalStorage(NAME_KEY) ?? '';
+
+export function setUserName(name) {
+  userName = name;
+  saveToLocalStorage(NAME_KEY, name);
+}

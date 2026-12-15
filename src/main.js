@@ -1,7 +1,8 @@
 // App entry point and user events
 import '@fontsource-variable/figtree';
 import './style.css';
-import { tasks, CATEGORIES, day, addTask, updateTask, toggleTask, deleteTask, restoreTask } from './state.js';
+import { tasks, CATEGORIES, day, addTask, updateTask, toggleTask, deleteTask, restoreTask, userName, setUserName } from './state.js';
+import { CATEGORY_COLORS } from './utils.js';
 import { render, view } from './ui.js';
 import { harvest } from './dashboard.js';
 
@@ -15,13 +16,15 @@ let editingId = null;
 let removed = null;
 let toastTimer;
 
+const nameDialog = $('#nameDialog');
+const nameForm = $('#nameForm');
+
 category.innerHTML = CATEGORIES.map((name) => `<option>${name}</option>`).join('');
 
-const DOT_COLORS = { Work: '#1b8a6b', Study: '#8d7ac9', Personal: '#dc5a5f', Health: '#3a9bd5', Finance: '#e0a020' };
 
 // Keeps the category dot and the date placeholder up to date
 function syncFields() {
-  category.parentElement.style.setProperty('--dot', DOT_COLORS[category.value]);
+  category.parentElement.style.setProperty('--dot', CATEGORY_COLORS[category.value]);
   due.parentElement.classList.toggle('empty', !due.value);
 }
 
@@ -123,6 +126,16 @@ $('#garden').addEventListener('click', (event) => {
   }
   const bed = event.target.closest('[data-id]');
   if (bed) openForm(tasks.find((task) => task.id === bed.dataset.id));
+});
+
+$('#avatar').addEventListener('click', () => {
+  nameForm.elements.userName.value = userName;
+  nameDialog.showModal();
+});
+$('#cancelName').addEventListener('click', () => nameDialog.close());
+nameForm.addEventListener('submit', () => {
+  setUserName(nameForm.elements.userName.value.trim());
+  render();
 });
 
 render();

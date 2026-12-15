@@ -1,7 +1,7 @@
-import { tasks, statusOf, day } from './state.js';
+import { tasks, statusOf, day, userName } from './state.js';
 import { renderDashboard, } from './dashboard.js';
 import { plant } from './plants.js';
-import { escapeHTML, STATUS_LABELS } from './utils.js';
+import { escapeHTML, STATUS_LABELS, CATEGORY_COLORS } from './utils.js';
 
 // const STATUS_LABELS = { progress: 'In progress', completed: 'Completed', overdue: 'Overdue' };
 // // Temporary icons, step 9 replaces them with plants
@@ -33,7 +33,7 @@ function taskTemplate(task) {
       <span class="task-icon" aria-hidden="true">${plant(task.category, status)}</span>
       <div class="task-info">
         <strong>${escapeHTML(task.title)}</strong>
-        <small>${task.category}${date}</small>
+        <small><span class="category-tag" style="--tag: ${CATEGORY_COLORS[task.category]}">${task.category}</span>${date}</small>
         ${note}
       </div>
       <span class="task-time">◷ ${timeLeft(task, status)}</span>
@@ -85,8 +85,15 @@ function renderFilters() {
   });
 }
 
+function renderHeader() {
+  const hour = new Date().getHours();
+  const moment = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+  document.querySelector('#greeting').textContent = `Good ${moment}${userName ? `, ${userName}` : ''} `;
+  document.querySelector('#avatar').textContent = userName ? [...userName][0].toUpperCase() : '☺';
+}
 
 export function render() {
+  renderHeader();
   renderFilters();
   renderList();
   renderDashboard(view);

@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TaskSprout – Grow your garden</title>
+    <meta
+      name="description"
+      content="TaskSprout is a task manager that grows a garden as you get things done."
+    />
+    <meta name="theme-color" content="#24584a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E"
+    />
   </head>
   <body>
     <div class="page">
@@ -145,6 +154,21 @@
       <span>Task deleted</span>
       <button type="button" id="undo">Undo</button>
     </div>
+
+    <!-- Name dialog -->
+    <dialog id="nameDialog">
+      <form id="nameForm" method="dialog">
+        <h2>What should we call you?</h2>
+        <label
+          >Your name
+          <input name="userName" maxlength="20" autocomplete="given-name" />
+        </label>
+        <div class="dialog-actions">
+          <button type="button" id="cancelName">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
 
     <script type="module" src="/src/main.js"></script>
   </body>
