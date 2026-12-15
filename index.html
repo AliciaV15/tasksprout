@@ -1,67 +1,151 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskSprout – Grow your garden</title>
-</head>
-<body>
-  <div class="page">
-    <header class="header">
-      <div class="logo">🌿 TaskSprout</div>
-      <div class="greeting">
-        <h1 id="greeting">Good morning!</h1>
-        <p>Grow your garden</p>
-      </div>
-      <button id="avatar" class="avatar" type="button" aria-label="Change your name">☺</button>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskSprout – Grow your garden</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="logo">🌿 TaskSprout</div>
+        <div class="greeting">
+          <h1 id="greeting">Good morning!</h1>
+          <p>Grow your garden</p>
+        </div>
+        <button id="avatar" class="avatar" type="button" aria-label="Change your name">☺</button>
+      </header>
 
-    <main class="content">
-      <!-- Task counters -->
-      <section id="stats" class="stats" aria-label="Task summary">
-        <p>Stats will appear here.</p>
-      </section>
+      <main class="content">
+        <!-- Task counters -->
+        <section id="stats" class="stats" aria-label="Task summary">
+          <p>Stats will appear here.</p>
+        </section>
 
-      <!-- Garden: one plant per pending task -->
-      <section class="card garden">
-        <h2>Your garden</h2>
-        <p>Every task is a plant</p>
-        <select id="gardenFilter" aria-label="Garden category">
-          <option>All</option>
-          <option>Work</option>
-          <option>Study</option>
-          <option>Personal</option>
-          <option>Health</option>
-          <option>Finance</option>
-        </select>
-        <div id="garden"><p>Your plants will appear here.</p></div>
-      </section>
+        <!-- Garden: one plant per pending task -->
+        <section class="card garden">
+          <h2>Your garden</h2>
+          <p>Every task is a plant</p>
+          <select id="gardenFilter" aria-label="Garden category">
+            <option>All</option>
+            <option>Work</option>
+            <option>Study</option>
+            <option>Personal</option>
+            <option>Health</option>
+            <option>Finance</option>
+          </select>
+          <div id="garden"><p>Your plants will appear here.</p></div>
+        </section>
 
-      <!-- Task list with filters and search -->
-      <section class="card tasks">
-        <h2>My tasks</h2>
-        <nav id="filters" aria-label="Filter tasks">
-          <button type="button" data-filter="All" class="active">All</button>
-          <button type="button" data-filter="Active">Active</button>
-          <button type="button" data-filter="Completed">Completed</button>
-          <button type="button" data-filter="Overdue">Overdue</button>
-        </nav>
-        <input id="search" type="search" placeholder="Search..." aria-label="Search tasks" />
-        <ul id="list">
-          <li>Your tasks will appear here.</li>
-        </ul>
-      </section>
-    </main>
+        <!-- Task list with filters and search -->
+        <section class="card tasks">
+          <h2>My tasks</h2>
+          <nav id="filters" aria-label="Filter tasks">
+            <button type="button" data-filter="All" class="active">All</button>
+            <button type="button" data-filter="Active">Active</button>
+            <button type="button" data-filter="Completed">Completed</button>
+            <button type="button" data-filter="Overdue">Overdue</button>
+          </nav>
+          <input id="search" type="search" placeholder="Search..." aria-label="Search tasks" />
+          <ul id="list">
+            <li>Your tasks will appear here.</li>
+          </ul>
+        </section>
+      </main>
 
-    <!-- Weekly progress sidebar -->
-    <aside id="progress" class="card progress">
-      <h2>Your weekly progress</h2>
-      <p>Your progress will appear here.</p>
-    </aside>
+      <!-- Weekly progress sidebar -->
+      <aside id="progress" class="card progress">
+        <h2>Your weekly progress</h2>
+        <p>Your progress will appear here.</p>
+      </aside>
 
-    <button id="add" class="fab" type="button">+ Plant task</button>
-  </div>
+      <button id="add" class="fab" type="button">+ Plant task</button>
+    </div>
+    <!-- Icons reused across the modal -->
+    <svg style="display: none">
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M11 21c0-6-2-9-8-10 0 6 3 9 8 10zm1-6c0-8 4-12 10-12 0 8-4 12-10 12z"
+        />
+        <path d="M11.5 21v-7" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z" />
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"
+        />
+      </symbol>
+      <symbol id="note" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h9l5 5v13H5zM14 3v5h5" />
+      </symbol>
+    </svg>
 
-  <script type="module" src="/src/main.js"></script>
-</body>
+    <dialog id="taskDialog">
+      <form id="taskForm" method="dialog">
+        <header class="modal-header">
+          <svg class="icon brand"><use href="#leaf" /></svg>
+          <h2 id="formTitle">Plant a Task</h2>
+          <button type="button" id="cancel" aria-label="Close">✕</button>
+        </header>
+
+        <input
+          name="title"
+          required
+          autofocus
+          maxlength="80"
+          pattern=".*\S.*"
+          aria-label="Task title"
+          placeholder="What do you want to do?"
+        />
+
+        <div class="modal-row">
+          <label>
+            <span
+              ><svg class="icon"><use href="#grid" /></svg> Category</span
+            >
+            <span class="category-field"><select name="category"></select></span>
+          </label>
+          <label>
+            <span
+              ><svg class="icon"><use href="#calendar" /></svg> Due Date <em>(optional)</em></span
+            >
+            <span class="date-field empty"><input name="due" type="date" /></span>
+          </label>
+        </div>
+
+        <label>
+          <span
+            ><svg class="icon"><use href="#note" /></svg> Notes <em>(optional)</em></span
+          >
+          <textarea
+            name="notes"
+            rows="3"
+            maxlength="300"
+            placeholder="Add more details..."
+          ></textarea>
+        </label>
+
+        <button type="submit" class="primary submit">
+          <svg class="icon"><use href="#leaf" /></svg> <span id="submitLabel">Plant Task</span>
+        </button>
+
+        <svg class="decor left"><use href="#leaf" /></svg>
+        <svg class="decor right"><use href="#leaf" /></svg>
+      </form>
+    </dialog>
+
+    <!-- Undo message -->
+    <div id="toast" class="toast" role="status" hidden>
+      <span>Task deleted</span>
+      <button type="button" id="undo">Undo</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

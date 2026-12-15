@@ -13,11 +13,12 @@ export function day(offset = 0) {
   return date.toLocaleDateString('en-CA');
 }
 
-const createTask = ({ title, category, due }) => ({
+const createTask = ({ title, category, due = '', notes = '' }) => ({
   id: crypto.randomUUID(),
   title,
   category,
   due,
+  notes,
   completedAt: null,
 });
 
@@ -47,9 +48,8 @@ export const restoreTask = (task, index) => commit(tasks.toSpliced(index, 0, tas
 
 export function statusOf(task) {
   if (task.completedAt) return 'completed';
-  return task.due < day() ? 'overdue' : 'progress';
+  return task.due && task.due < day() ? 'overdue' : 'progress';
 }
-
 // Read: load saved tasks, or create examples on the first visit
 const saved = loadFromLocalStorage(STORAGE_KEY);
 
