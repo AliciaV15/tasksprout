@@ -48,15 +48,27 @@ function taskTemplate(task) {
 
 export const view = { filter: 'All', search: '', completedId: null, garden: 'All', expanded: false };
 
+// Overdue first, then in progress, completed last
+const STATUS_ORDER = { overdue: 0, progress: 1, completed: 2 };
+
+function sortTasks(a, b) {
+  const byStatus = STATUS_ORDER[statusOf(a)] - STATUS_ORDER[statusOf(b)];
+  if (byStatus) return byStatus;
+  // Within each group, the closest due date goes first and tasks without a date go last
+  return (a.due || '9999').localeCompare(b.due || '9999');
+}
+
 function getVisibleTasks() {
   const text = view.search.trim().toLowerCase();
-  return tasks.filter((task) => {
-    const status = statusOf(task);
-    const matchesFilter =
-      view.filter === 'All' ||
-      (view.filter === 'Active' ? status !== 'completed' : status === view.filter.toLowerCase());
-    return matchesFilter && task.title.toLowerCase().includes(text);
-  });
+  return tasks
+    .filter((task) => {
+      const status = statusOf(task);
+      const matchesFilter =
+        view.filter === 'All' ||
+        (view.filter === 'Active' ? status !== 'completed' : status === view.filter.toLowerCase());
+      return matchesFilter && task.title.toLowerCase().includes(text);
+    })
+    .sort(sortTasks);
 }
 
 function renderList() {
