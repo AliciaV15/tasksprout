@@ -1,3 +1,124 @@
+/* Design tokens */
+:root {
+  --green: #24584a;
+  --green-soft: #e8f0ec;
+  --ink: #0f1f30;
+  --muted: #66737f;
+  --surface: #ffffff;
+  --page: #f7f9f9;
+  --shadow: 0 6px 24px rgb(29 59 48 / 8%);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
-  font-family: 'Figtree Variable', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 50% 30% at 100% 0, #dde9e5 98%, transparent),
+    radial-gradient(ellipse 70% 35% at 90% 100%, #dce8e5 98%, transparent),
+    var(--page);
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: #f0f3f4;
+}
+button, select { cursor: pointer; }
+:focus-visible { outline: 3px solid #6bb59c; outline-offset: 2px; }
+
+/* Page layout */
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 48px 120px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  grid-template-areas:
+    'header header'
+    'stats progress'
+    'garden progress'
+    'tasks tasks';
+}
+/* Lets the sections inside <main> take part in the page grid */
+.content { display: contents; }
+
+/* Header */
+.header { grid-area: header; display: flex; align-items: center; gap: 48px; }
+.logo { font-size: 2rem; font-weight: 800; color: var(--green); }
+.greeting p { color: var(--muted); }
+.avatar { margin-left: auto; width: 46px; height: 46px; padding: 0; background: var(--green); color: #fff; }
+
+/* Cards */
+.card, .stats > p {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.stats { grid-area: stats; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats > p { grid-column: 1 / -1; }
+.progress { grid-area: progress; align-self: start; }
+.progress p { margin-top: 16px; color: var(--muted); }
+
+/* Garden */
+.garden { grid-area: garden; position: relative; }
+.garden select { position: absolute; top: 24px; right: 24px; background: #fff; border: 1px solid #d9e0e3; }
+#garden {
+  margin-top: 24px;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(transparent 50%, #edf3ee 50%);
+}
+
+/* Task list */
+.tasks { grid-area: tasks; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tasks h2 { margin-right: auto; }
+#filters { display: flex; flex-wrap: wrap; gap: 8px; }
+#filters button.active { background: var(--green); color: #fff; }
+#list { width: 100%; margin: 0; padding: 0; list-style: none; }
+#list li { padding: 20px 0; border-top: 1px solid #edf0f1; color: var(--muted); }
+
+/* Floating action button */
+.fab {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  padding: 18px 30px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgb(36 88 74 / 35%);
+  transition: transform 0.2s;
+}
+.fab:hover { transform: translateY(-3px); }
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'stats' 'garden' 'tasks' 'progress';
+    padding: 20px 16px 110px;
+  }
+  .header { flex-wrap: wrap; gap: 16px; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr; }
+  .garden select { position: static; margin-top: 12px; }
 }
