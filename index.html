@@ -1,13 +1,67 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>tasksprout</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskSprout – Grow your garden</title>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="logo">🌿 TaskSprout</div>
+      <div class="greeting">
+        <h1 id="greeting">Good morning!</h1>
+        <p>Grow your garden</p>
+      </div>
+      <button id="avatar" class="avatar" type="button" aria-label="Change your name">☺</button>
+    </header>
+
+    <main class="content">
+      <!-- Task counters -->
+      <section id="stats" class="stats" aria-label="Task summary">
+        <p>Stats will appear here.</p>
+      </section>
+
+      <!-- Garden: one plant per pending task -->
+      <section class="card garden">
+        <h2>Your garden</h2>
+        <p>Every task is a plant</p>
+        <select id="gardenFilter" aria-label="Garden category">
+          <option>All</option>
+          <option>Work</option>
+          <option>Study</option>
+          <option>Personal</option>
+          <option>Health</option>
+          <option>Finance</option>
+        </select>
+        <div id="garden"><p>Your plants will appear here.</p></div>
+      </section>
+
+      <!-- Task list with filters and search -->
+      <section class="card tasks">
+        <h2>My tasks</h2>
+        <nav id="filters" aria-label="Filter tasks">
+          <button type="button" data-filter="All" class="active">All</button>
+          <button type="button" data-filter="Active">Active</button>
+          <button type="button" data-filter="Completed">Completed</button>
+          <button type="button" data-filter="Overdue">Overdue</button>
+        </nav>
+        <input id="search" type="search" placeholder="Search..." aria-label="Search tasks" />
+        <ul id="list">
+          <li>Your tasks will appear here.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Weekly progress sidebar -->
+    <aside id="progress" class="card progress">
+      <h2>Your weekly progress</h2>
+      <p>Your progress will appear here.</p>
+    </aside>
+
+    <button id="add" class="fab" type="button">+ Plant task</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
