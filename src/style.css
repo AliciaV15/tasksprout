@@ -335,3 +335,16 @@ label { display: grid; gap: 6px; margin-top: 16px; font-weight: 600; }
 
 /* Toast moves to the center so it never overlaps other panels */
 .toast { left: 50%; transform: translateX(-50%); }
+
+/* Music loading indicator */
+.music-video { position: relative; }
+.music-loading { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #101820; color: #fff; font-size: 0.9rem; }
+.music-loading[hidden] { display: none; }
+.spinner { width: 36px; height: 36px; border: 4px solid rgb(255 255 255 / 25%); border-top-color: #fff; border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.music-controls button:disabled { opacity: 0.45; cursor: wait; }
+
+/* A slow spinner still shows progress when motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: spin 2s linear infinite !important; }
+}

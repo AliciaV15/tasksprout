@@ -207,7 +207,13 @@
         <strong>🎧 Lofi radio</strong>
         <button type="button" id="musicClose" aria-label="Close and pause music">✕</button>
       </div>
-      <div class="music-video"><div id="musicPlayer"></div></div>
+      <div class="music-video">
+        <div id="musicPlayer"></div>
+        <div id="musicLoading" class="music-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading music...</span>
+        </div>
+      </div>
       <div class="music-controls">
         <button type="button" id="musicToggle" aria-label="Play music">▶</button>
         <button type="button" id="musicNext" aria-label="Next source">⏭</button>
