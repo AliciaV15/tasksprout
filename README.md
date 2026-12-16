@@ -2,7 +2,7 @@
 
 A task manager that grows a garden as you get things done. Every pending task is a plant, and when you complete it the plant is harvested.
 
-**Live demo:** [add your Vercel URL here]
+**Live demo:** [(https://tasksprout-xi.vercel.app)]
 
 ![TaskSprout screenshot](docs/screenshot.png)
 
