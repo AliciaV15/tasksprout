@@ -348,3 +348,9 @@ label { display: grid; gap: 6px; margin-top: 16px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: spin 2s linear infinite !important; }
 }
+
+/* Contrast fixes */
+:root { --muted: #55626f; }
+.is-completed .badge { background: var(--green); }
+.is-overdue .badge { color: #a3262b; }
+.is-completed .task-info { opacity: 1; }

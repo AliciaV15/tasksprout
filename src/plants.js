@@ -3,5 +3,5 @@ const FILES = { Work: 'bamboo', Study: 'bonsai', Personal: 'monstera', Health: '
 
 export const plant = (category, status) => {
   const file = FILES[category] + (status === 'overdue' ? '-wilted' : '');
-  return `<img class="plant" src="/plants/${file}.png" alt="" />`;
+  return `<img class="plant" src="/plants/${file}.webp" width="256" height="256" alt="" decoding="async" />`;
 };

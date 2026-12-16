@@ -1,8 +1,8 @@
 // Lofi player built on the YouTube IFrame API. The first video is the main one, the rest are backups.
 // To change the music, edit the ids below (keep only videos that play inside test.html).
 const VIDEOS = [
-  { id: 'sF80I-TQiW0', name: '90s Lofi rain' },
-  { id: '9kzE8isXlQY', name: 'Less talk Lofi' },
+  { id: 'sF80I-TQiW0', name: '90s Lofi Rain' },
+  { id: '9kzE8isXlQY', name: 'Less Talk Lofi' },
   { id: 'Y9mRoCerrpY', name: 'Library Lofi' },
   { id: 'edlJaN2Xwhg', name: 'Lofi Café ' },
 
