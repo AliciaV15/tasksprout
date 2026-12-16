@@ -318,3 +318,20 @@ label { display: grid; gap: 6px; margin-top: 16px; font-weight: 600; }
 
 .sound svg { display: block; width: 24px; height: 24px; margin: auto; }
 .sound.muted { color: var(--muted); background: #eef1f2; }
+
+/* Music player */
+.music { width: 46px; height: 46px; padding: 0; background: #fff; box-shadow: var(--shadow); }
+.music + .avatar { margin-left: 0; }
+.music[aria-expanded='true'] { background: var(--green); color: #fff; }
+.music-dock { position: fixed; top: 84px; right: 24px; z-index: 20; width: min(360px, calc(100vw - 32px)); padding: 12px; border-radius: 18px; background: #fff; box-shadow: 0 12px 36px rgb(15 31 48 / 22%); }
+.music-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.music-head button { background: none; }
+.music-video { height: 210px; border-radius: 12px; overflow: hidden; background: #101820; }
+.music-video iframe { display: block; width: 100%; height: 100%; }
+.music-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.music-controls button { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+#musicToggle { background: var(--green); color: #fff; }
+#musicStatus { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 0.85rem; }
+
+/* Toast moves to the center so it never overlaps other panels */
+.toast { left: 50%; transform: translateX(-50%); }

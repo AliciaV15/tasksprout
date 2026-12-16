@@ -17,6 +17,7 @@ import { CATEGORY_COLORS } from './utils.js';
 import { render, view } from './ui.js';
 import { harvest } from './dashboard.js';
 import { toggleSound, playChime, playPlant } from './sound.js';
+import { initMusic } from './music.js';
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $('#taskDialog');
@@ -161,5 +162,7 @@ $('#sound').addEventListener('click', () => {
   playChime(); // only plays when the sound was just turned on
   render();
 });
+
+initMusic();
 
 render();

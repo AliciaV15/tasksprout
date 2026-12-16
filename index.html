@@ -31,6 +31,16 @@
         >
           🔊
         </button>
+        <button
+          id="music"
+          class="music"
+          type="button"
+          aria-label="Lofi music"
+          aria-expanded="false"
+          title="Lofi music"
+        >
+          🎵
+        </button>
         <button id="avatar" class="avatar" type="button" aria-label="Change your name">☺</button>
       </header>
 
@@ -190,6 +200,20 @@
         <svg class="decor right"><use href="#leaf" /></svg>
       </form>
     </dialog>
+
+    <!-- Music player -->
+    <aside id="musicDock" class="music-dock" hidden aria-label="Lofi music player">
+      <div class="music-head">
+        <strong>🎧 Lofi radio</strong>
+        <button type="button" id="musicClose" aria-label="Close and pause music">✕</button>
+      </div>
+      <div class="music-video"><div id="musicPlayer"></div></div>
+      <div class="music-controls">
+        <button type="button" id="musicToggle" aria-label="Play music">▶</button>
+        <button type="button" id="musicNext" aria-label="Next source">⏭</button>
+        <span id="musicStatus" role="status">Press play to start</span>
+      </div>
+    </aside>
 
     <!-- Undo message -->
     <div id="toast" class="toast" role="status" hidden>
